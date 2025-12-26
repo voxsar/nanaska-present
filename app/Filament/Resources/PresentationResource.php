@@ -27,11 +27,6 @@ class PresentationResource extends Resource
             ->schema([
                 Forms\Components\Section::make('Presentation Details')
                     ->schema([
-                        Forms\Components\Select::make('user_id')
-                            ->relationship('user', 'name')
-                            ->required()
-                            ->searchable()
-                            ->preload(),
                         Forms\Components\TextInput::make('title')
                             ->required()
                             ->maxLength(255),
@@ -52,16 +47,6 @@ class PresentationResource extends Resource
                             ->directory('presentations')
                             ->acceptedFileTypes(['application/pdf', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
                             ->maxSize(50000),
-                        Forms\Components\FileUpload::make('video_path')
-                            ->label('Video Recording')
-                            ->directory('videos')
-                            ->acceptedFileTypes(['video/mp4', 'video/webm', 'video/ogg'])
-                            ->maxSize(500000),
-                        Forms\Components\FileUpload::make('audio_path')
-                            ->label('Audio Recording')
-                            ->directory('audio')
-                            ->acceptedFileTypes(['audio/mpeg', 'audio/wav', 'audio/ogg', 'audio/webm'])
-                            ->maxSize(100000),
                     ])->columns(3),
             ]);
     }

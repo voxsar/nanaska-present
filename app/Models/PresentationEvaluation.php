@@ -11,7 +11,7 @@ class PresentationEvaluation extends Model
     use HasFactory;
 
     protected $fillable = [
-        'presentation_id',
+        'presentation_attempt_id',
         'evaluated_by',
         'prompt',
         'feedback',
@@ -23,17 +23,11 @@ class PresentationEvaluation extends Model
         'criteria_scores' => 'array',
     ];
 
-    /**
-     * Get the presentation that owns the evaluation.
-     */
-    public function presentation(): BelongsTo
+    public function attempt(): BelongsTo
     {
-        return $this->belongsTo(Presentation::class);
+        return $this->belongsTo(PresentationAttempt::class, 'presentation_attempt_id');
     }
 
-    /**
-     * Get the admin who evaluated the presentation.
-     */
     public function evaluator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'evaluated_by');

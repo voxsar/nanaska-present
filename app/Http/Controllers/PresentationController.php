@@ -15,9 +15,10 @@ class PresentationController extends Controller
      */
     public function index()
     {
-        $presentations = Presentation::where('user_id', Auth::id())
-            ->with('evaluation')
-            ->latest()
+        $presentations = Presentation::latest()
+            ->withCount(['attempts as user_attempts_count' => function ($q) {
+                $q->where('user_id', Auth::id());
+            }])
             ->paginate(10);
 
         return Inertia::render('Presentations/Index', [
@@ -79,10 +80,27 @@ class PresentationController extends Controller
             abort(403);
         }
 
-        $presentation->load('evaluation.evaluator');
+        // Paginate only this user's attempts and their evaluations for the presentation
+        $attempts = $presentation->attempts()
+            ->where('user_id', Auth::id())
+            ->latest()
+            ->with(['evaluations.evaluator'])
+            ->paginate(5)
+            ->withQueryString();
+
+        $latestAttempt = $attempts->first();
+        $latestEvaluation = $latestAttempt ? $latestAttempt->evaluations()->latest()->first() : null;
+
+        // Attach a flattened evaluation object for the frontend (keeps existing UI working)
+        if ($latestEvaluation) {
+            $presentation->setRelation('evaluation', $latestEvaluation);
+        } else {
+            $presentation->setRelation('evaluation', null);
+        }
 
         return Inertia::render('Presentations/Show', [
             'presentation' => $presentation,
+            'attempts' => $attempts,
         ]);
     }
 

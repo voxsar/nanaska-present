@@ -31,4 +31,14 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // Transcription service configuration
+    'transcription' => [
+        // Upload webhook endpoint to send files to n8n
+        'upload_url' => env('TRANSCRIBE_WEBHOOK_UPLOAD_URL', 'https://automation.nanaska.com/webhook/upload_audio_video'),
+        // Callback URL n8n should use to post results back to this app
+        'callback_url' => env('TRANSCRIBE_CALLBACK_URL'),
+        // Optional shared secret for securing callbacks
+        'secret' => env('TRANSCRIBE_WEBHOOK_SECRET'),
+    ],
+
 ];

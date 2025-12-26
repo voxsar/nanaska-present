@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TranscriptionWebhookController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,3 +18,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+// Webhook route for receiving transcription results (no auth required for external webhooks)
+Route::post('/webhooks/transcription', [TranscriptionWebhookController::class, 'handleTranscription'])
+    ->name('webhooks.transcription');

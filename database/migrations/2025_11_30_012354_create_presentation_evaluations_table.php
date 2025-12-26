@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('presentation_evaluations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('presentation_id')->constrained()->onDelete('cascade');
+            $table->foreignId('presentation_attempt_id')->constrained()->onDelete('cascade');
             $table->foreignId('evaluated_by')->nullable()->constrained('users')->onDelete('set null');
             $table->text('prompt')->nullable();
             $table->text('feedback')->nullable();

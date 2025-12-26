@@ -5,7 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use App\Models\PresentationAttempt;
+use App\Models\PresentationEvaluation;
 
 class Presentation extends Model
 {
@@ -22,18 +25,16 @@ class Presentation extends Model
     ];
 
     /**
-     * Get the user that owns the presentation.
-     */
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
-
-    /**
      * Get the evaluation for the presentation.
      */
-    public function evaluation(): HasOne
+    public function attempts(): HasMany
     {
-        return $this->hasOne(PresentationEvaluation::class);
+        return $this->hasMany(PresentationAttempt::class);
+    }
+
+	//many through
+    public function evaluations(): HasManyThrough
+    {
+        return $this->hasManyThrough(PresentationEvaluation::class, PresentationAttempt::class);
     }
 }

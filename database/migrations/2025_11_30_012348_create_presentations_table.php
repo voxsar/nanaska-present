@@ -17,8 +17,6 @@ return new class extends Migration
             $table->string('title');
             $table->text('description')->nullable();
             $table->string('file_path')->nullable();
-            $table->string('video_path')->nullable();
-            $table->string('audio_path')->nullable();
             $table->enum('status', ['pending', 'evaluated'])->default('pending');
             $table->timestamps();
         });
